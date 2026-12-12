@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-205912-33CF-ForbiddenInducedTreesBoundChromaticNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite tree $T$, does there exist a function $f_T:\\mathbb{N}\\to\\mathbb{N}$ such that every finite simple graph $G$ with no induced subgraph isomorphic to $T$ satisfies $\\chi(G)\\le f_T(\\omega(G))$?",
+          "title": "The Gyárfás–Sumner conjecture",
+          "value": "A solution would decide whether forbidding any fixed induced tree suffices to bound the chromatic number in terms of the clique number. The same conclusion then applies to every forbidden induced forest."
+        },
+        "zh": {
+          "statement": "对每棵有限树 $T$，是否存在函数 $f_T:\\mathbb{N}\\to\\mathbb{N}$，使得每个不含与 $T$ 同构的诱导子图的有限简单图 $G$ 都满足 $\\chi(G)\\le f_T(\\omega(G))$？",
+          "title": "Gyárfás–Sumner 猜想",
+          "value": "求解本题可判定禁用任意固定的诱导树时，团数能否控制色数。若猜想成立，同一结论也适用于任意固定的诱导森林。"
+        }
+      },
+      "source": {
+        "authors": [
+          "András Gyárfás",
+          "David P. Sumner"
+        ],
+        "locator": "Gyárfás (1987), §2, Conjecture 2.1, p. 420, and §1.1. Scott and Seymour (2020), §3, Conjecture 3.1 and its reduction to trees.",
+        "path": "README.md",
+        "prior_credit": "Gyárfás and Sumner independently proposed the conjecture, cited to 1975 and 1981 respectively. Gyárfás proved the path case. Kierstead and Penrice proved the radius-two case. Niedzielski formalized the path case in Lean.",
+        "revision": "bb168b6d19995a6d06c11c615e0ba7e0fa270d93",
+        "sha256": "c2d6b5ba5f135cc2f68a62c6f7b96fc8d33f56a050226515737a15f1c68f6fd6"
+      },
+      "state": "preparing",
+      "target_digest": "fcc973c4b8839814f0f1ebfa7cc73f1b8a8d0e1e98e7569c54c2589e8497333c"
+    }
+  }
 }
