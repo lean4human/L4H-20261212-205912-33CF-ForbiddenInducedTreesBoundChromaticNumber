@@ -32,8 +32,8 @@
         "locator": "Gyárfás (1987), §2, Conjecture 2.1, p. 420, and §1.1. Scott and Seymour (2020), §3, Conjecture 3.1 and its reduction to trees.",
         "path": "README.md",
         "prior_credit": "Gyárfás and Sumner independently proposed the conjecture, cited to 1975 and 1981 respectively. Gyárfás proved the path case. Kierstead and Penrice proved the radius-two case. Niedzielski formalized the path case in Lean.",
-        "revision": "bb168b6d19995a6d06c11c615e0ba7e0fa270d93",
-        "sha256": "c2d6b5ba5f135cc2f68a62c6f7b96fc8d33f56a050226515737a15f1c68f6fd6"
+        "revision": "fcf61861eecbf6704db4909284244482675eee96",
+        "sha256": "4c9332b683a4c8e56c7604d83a43c62c76a657000898c80744fc4d09ed72d9da"
       },
       "state": "preparing",
       "target_digest": "fcc973c4b8839814f0f1ebfa7cc73f1b8a8d0e1e98e7569c54c2589e8497333c"
