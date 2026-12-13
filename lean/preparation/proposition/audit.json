@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空顶点类型不满足 Connected，单顶点图是树，只有空宿主避免它作为诱导子图。",
+      "clause": "finite-tree",
+      "conclusion": "每棵有限树都须使其禁用类有一个统一的色数上界函数。",
+      "definitions": "SimpleGraph 的邻接对称且无自环，IsTree 要求非空连通且无圈。",
+      "dependencies": "Mathlib 的 SimpleGraph.IsTree、Connected 与 Fintype 给出树的语义和有限顶点域。固定上游保留同一外层量词。",
+      "hypotheses": "Fintype 给出有限顶点域。有限图可以用 Fin n 表示并获得相等和邻接的可判定实例。IsTree 是蕴含式前件。",
+      "nonvacuity": "单顶点树、边和任意非空有限路径都在全称范围内。",
+      "quantifiers": "先全称量化有限顶点类型 W 及其图 T，后选择对应的函数。",
+      "scope_and_credit": "Scott–Seymour 综述第 3 节明确给出森林版至树版的归约，并将猜想独立归于 Gyárfás 和 Sumner。其参考文献 [59] 与 [118] 分别记录 1975 和 1981 年的出版物。 https://arxiv.org/pdf/1812.07500v3#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 自然数含 0。空宿主的色数和团数都是 0，令 f(0)=0 即可从原文的正整数约定扩展。",
+      "clause": "bounding-function",
+      "conclusion": "给出每棵树各自的约束函数，并证明它统一约束该树的禁用类，即可满足这一存在量词。",
+      "definitions": "f 的定义域和值域均为自然数。对每个固定 T，函数给每个可能的团数指定一个色数上界。",
+      "dependencies": "依赖 Gyárfás 原文第 1.1 节的约束函数定义及 Mathlib 的自然数和有限图着色定义。",
+      "hypotheses": "原文用正整数并约定 f(1)=1、f(k)≥k。团数为 1 的非空图是无边图，故可把 f(1) 置为 1，再用 max(k,f(k)) 规范化较大输入。",
+      "nonvacuity": "宿主 G 受后续全称量化。对至少有两点的 T，所有阶数的无边图都合格，因而固定 T 后无法通过预设宿主阶数上限满足目标。",
+      "quantifiers": "∀ T 之后、∀ G 之前存在一个 f。固定 T 后同一个 f 适用于所有合格宿主，其输入只有团数。",
+      "scope_and_credit": "原题问约束函数是否存在。最小约束函数及线性、多项式增长的要求在 Gyárfás 1987 年论文中另有讨论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "宿主顶点数小于树的顶点数时自动合格。三角形有普通三点路径子图，但其三点诱导子图是三角形，因此它属于禁诱导三点路径的图类。",
+      "clause": "induced-tree-free-host",
+      "conclusion": "每张禁诱导 T 的宿主都要满足同一函数给出的色数界。由于该类对取诱导子图封闭，这也覆盖原文对诱导子图的要求。",
+      "definitions": "IsIndContained T G 要求有从 T 到 G 的单射，双向保持邻接，从而也保持不邻接。Lean 对该诱导嵌入的存在命题取否定。",
+      "dependencies": "Mathlib 的 SimpleGraph.IsIndContained 通过诱导嵌入表达该条件，上游 IsChiBoundedBy 使用同一前件。",
+      "hypotheses": "G 有限、无向且简单，可断开，也可为空。有限顶点模型提供相等和邻接的可判定实例。",
+      "nonvacuity": "对任何至少有两点的树，所有无边图都在其禁用类中，故宿主阶数可以任意大。",
+      "quantifiers": "固定 T 和 f 后，遍历所有有限顶点类型 V 及其简单图 G。",
+      "scope_and_credit": "这对应 Gyárfás 1987 年第 420 页定义的 𝒢(H)。路径和半径二结果限制所禁的树，Davies–Yuditsky 则限制宿主的盒维数。Niedzielski 的固定声明给出所有路径长度的 Lean 特例。 https://doi.org/10.1002/jgt.3190180203 https://igt.centre-mersenne.org/item/10.5802/igt.17.pdf#page=2 https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8dea1e852162b6d88a8c9b4338f775433a88cba4/FormalConjecturesProofs/GyarfasPathFC.lean#L368-L378",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空宿主的两数皆为 0，非空无边图的两数皆为 1。禁两点树等同于宿主无边，该情形可取 f(k)=k。",
+      "clause": "chromatic-bound",
+      "conclusion": "结论为 χ(G)≤f_T(ω(G))。团数上限 k 的写法与此等价，上界可取 f_T 在 0 到 k 的有限前缀最大值。",
+      "definitions": "cliqueNum 给出最大团的顶点数。chromaticNumber 是正常着色所需的最少颜色数，类型为 ℕ∞。有限图可为每点分配不同颜色，故该值有限，右端的自然数嵌入保持大小关系。",
+      "dependencies": "Mathlib 的 SimpleGraph.cliqueNum 和 SimpleGraph.chromaticNumber 分别给出团数与色数，ℕ 到 ℕ∞ 的自然嵌入保持比较。",
+      "hypotheses": "该不等式对每张有限且不含诱导 T 的无向简单图成立。",
+      "nonvacuity": "取 T=P5、G=C5。G 禁诱导 T，且 χ(G)=3、ω(G)=2，因此任何该 T 的见证函数都满足 f_T(2)≥3。",
+      "quantifiers": "固定 T 和 f 后，对任意合格的 G 以该图的实际团数求 f 的值。",
+      "scope_and_credit": "Bierbaumer–Bucić 定理 1 对顶点数至少为 2 的宿主给出多对数上界。固定树和团数后，该上界仍随宿主阶数增长，预印本第 1 节将一般命题记为开放。 https://arxiv.org/html/2611.06699v1#S1",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a70bb551952fdf952eecb1e0fa3e25595dc7daacac88ff6310a7ab3ad9390cd",
+  "repository": "lean4human/L4H-20261212-205912-33CF-ForbiddenInducedTreesBoundChromaticNumber",
+  "reviewer_operation": "site-review-UvFCgT0CliyvHYPxzQxB4RGtIMIp3r81uzKBkASgfiQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "两处修订均已落实。第 6 版管理详情保存了 Bierbaumer–Bucić 双语引文及 open-as-of 日期 2026-11-04。预印本 v1 第 1 节第 1 页明确说一般猜想仍开放，第 2 页定理 1 在固定树和团数上限时仍以宿主顶点数为参数。Davies–Yuditsky 的期刊结果限定盒维数，路径与半径二结果各覆盖特例。发文记录的引文角色与这些范围相符。新版英文价值说明明确了肯定方向可推及每个固定森林，否定方向只需一棵固定反例树。中文价值说明正确限定了肯定推论。若每棵固定树在每个团数处的色数都有界，逐个取自然数上界即可得到约束函数，因此否证恰好要求一个固定树及固定团数处的色数无界。第 6 版管理回执、冻结稿与审核坐标对齐，双语题面、假设和价值说明逐字相符，KaTeX 0.19.1 成功渲染题面和假设中的全部 24 处公式。 https://arxiv.org/html/2611.06699v1#S1 https://arxiv.org/pdf/2611.06699v1#page=2 https://arxiv.org/pdf/1812.07500v3#page=6",
+  "source_digest": "488482cdcb703813694f184b5e7c73bedd227f3fcf86f03a2cb0aa84e4b09308",
+  "target_id": "proposition"
+}
