@@ -16,7 +16,7 @@
         "en": {
           "statement": "For every finite tree $T$, does there exist a function $f_T:\\mathbb{N}\\to\\mathbb{N}$ such that every finite simple graph $G$ with no induced subgraph isomorphic to $T$ satisfies $\\chi(G)\\le f_T(\\omega(G))$?",
           "title": "The Gyárfás–Sumner conjecture",
-          "value": "A solution would decide whether forbidding any fixed induced tree suffices to bound the chromatic number in terms of the clique number. The same conclusion then applies to every forbidden induced forest."
+          "value": "A solution would decide whether forbidding any fixed induced tree suffices to bound the chromatic number in terms of the clique number. A proof gives the corresponding bound for every fixed forbidden induced forest. A disproof exhibits one fixed forbidden tree for which graphs with a fixed clique number have unbounded chromatic number, also refuting the universal forest statement."
         },
         "zh": {
           "statement": "对每棵有限树 $T$，是否存在函数 $f_T:\\mathbb{N}\\to\\mathbb{N}$，使得每个不含与 $T$ 同构的诱导子图的有限简单图 $G$ 都满足 $\\chi(G)\\le f_T(\\omega(G))$？",
@@ -32,8 +32,8 @@
         "locator": "Gyárfás (1987), §2, Conjecture 2.1, p. 420, and §1.1. Scott and Seymour (2020), §3, Conjecture 3.1 and its reduction to trees.",
         "path": "README.md",
         "prior_credit": "Gyárfás and Sumner independently proposed the conjecture, cited to 1975 and 1981 respectively. Gyárfás proved the path case. Kierstead and Penrice proved the radius-two case. Niedzielski formalized the path case in Lean.",
-        "revision": "fcf61861eecbf6704db4909284244482675eee96",
-        "sha256": "4c9332b683a4c8e56c7604d83a43c62c76a657000898c80744fc4d09ed72d9da"
+        "revision": "3643b30cca08005c83450a041501d5a2b96d7e8e",
+        "sha256": "488482cdcb703813694f184b5e7c73bedd227f3fcf86f03a2cb0aa84e4b09308"
       },
       "state": "preparing",
       "target_digest": "fcc973c4b8839814f0f1ebfa7cc73f1b8a8d0e1e98e7569c54c2589e8497333c"
