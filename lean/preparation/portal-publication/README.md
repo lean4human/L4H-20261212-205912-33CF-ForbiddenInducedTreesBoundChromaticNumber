@@ -28,7 +28,7 @@ Location: Gyárfás (1987), §2, Conjecture 2.1, p. 420, and §1.1. Scott and Se
 
 Gyárfás and Sumner independently proposed the conjecture, cited to 1975 and 1981 respectively. Gyárfás proved the path case. Kierstead and Penrice proved the radius-two case. Niedzielski formalized the path case in Lean.
 
-Previous manuscript commit: `bb168b6d19995a6d06c11c615e0ba7e0fa270d93`
+Previous manuscript commit: `fcf61861eecbf6704db4909284244482675eee96`
 
 ## 中文题名
 
@@ -45,3 +45,11 @@ Gyárfás–Sumner 猜想
 ## 中文来源说明
 
 András Gyárfás，《完美图周边的问题》（1987），第 420 页猜想 2.1，定义见第 1.1 节。Alex Scott 和 Paul Seymour 的《色数有界性综述》（2020）第 3 节记载 András Gyárfás 与 David P. Sumner 各自提出该猜想，并说明如何归约到树。
+
+## Mathematical value
+
+A solution would decide whether forbidding any fixed induced tree suffices to bound the chromatic number in terms of the clique number. A proof gives the corresponding bound for every fixed forbidden induced forest. A disproof exhibits one fixed forbidden tree for which graphs with a fixed clique number have unbounded chromatic number, also refuting the universal forest statement.
+
+## 中文价值说明
+
+求解本题可判定禁用任意固定的诱导树时，团数能否控制色数。若猜想成立，同一结论也适用于任意固定的诱导森林。
