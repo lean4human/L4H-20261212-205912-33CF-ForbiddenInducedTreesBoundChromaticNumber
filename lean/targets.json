@@ -24,6 +24,30 @@
           "value": "求解本题可判定禁用任意固定的诱导树时，团数能否控制色数。若猜想成立，同一结论也适用于任意固定的诱导森林。"
         }
       },
+      "review": {
+        "boundary_cases": "连通性要求树非空，单点树只允许空宿主。空宿主的色数和团数均为零，取 f(0)=0 即可覆盖。原文约定 f(1)=1，团数为 1 的非空图均无边，故可直接采用该值。其他正整数输入可将上界增至至少该输入。",
+        "correspondence": {
+          "conclusion": "对每个固定 T，存在一个函数 f_T，使所有这样的 G 都满足 χ(G)≤f_T(ω(G))。该函数的取值只能随 T 和团数变化。",
+          "correspondence": "冻结 Lean 将上游辅助定义 IsChiBoundedBy 内联。两种语言的题面均保留量词顺序、诱导禁用条件和不等式方向。",
+          "definitions": "原文的约束函数控制禁用类中每张图的所有诱导子图的色数。禁用诱导 T 的图类对取诱导子图封闭，因此只需对类内每张图施加同一上界。Lean 的 IsIndContained 表示存在诱导嵌入。",
+          "hypotheses": "T 是有限非空树，G 是任意有限简单无向图，且 G 不含 T 的诱导副本。宿主允许不连通，也允许没有顶点。",
+          "reviewer": "site-review-UvFCgT0CliyvHYPxzQxB4RGtIMIp3r81uzKBkASgfiQ",
+          "scope": "森林版直接蕴含树版。给每个非空森林加一个新顶点，与各分量各一个顶点相连，所得树含原森林作为诱导子图。禁用该森林的宿主也禁用这棵树，因此树版的上界适用于该森林。空森林诱导嵌入所有宿主，故禁用空森林所得图类为空。",
+          "source_statement": "Gyárfás 1987 年期刊版第 420 页猜想 2.1 原句为 “𝒢(F) is χ-bound for every fixed forest F.” §1.1 第 415–416 页给出定义。Scott–Seymour 2020 年综述 arXiv:1812.07500v3 第 3 节的猜想 3.1 重述森林版，随后的段落给出树版归约。 https://www.impan.pl/shop/publication/transaction/download/product/105441?download.pdf#page=8 https://arxiv.org/pdf/1812.07500v3#page=6"
+        },
+        "dependencies": "固定上游提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的原文件 Git blob 为 bc26b3a39fa1ba749d1e7662a0f760e69452702f。冻结目标内联该文件的 IsChiBoundedBy，所用图论定义来自 Mathlib。第 6 版目标实算 SHA-256 与审核坐标一致。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/GyarfasSumnerConjecture.lean",
+        "domains": "英文与中文题面都量化有限、无向、简单的树和宿主图。有限顶点类型可重标号为 Fin n，并提供相等及邻接的可判定实例。有限图可为每个顶点分配不同颜色，所以 ℕ∞ 值色数在此总为有限值。",
+        "evidence": {
+          "audit_sha256": "5a0f7cb35413c6b427375ecae8cc4ee0167a4c94e2fbba8e07d68e702b13ad44",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a70bb551952fdf952eecb1e0fa3e25595dc7daacac88ff6310a7ab3ad9390cd"
+        },
+        "nonvacuity": "对至少有两点的树，无边宿主可以有任意多顶点，而同一个 f_T 须约束所有合格宿主。C5 禁诱导 P5，团数为 2 而色数为 3。",
+        "preparer": "site-publication-3643b30cca08005c83450a041501d5a2b96d7e8e",
+        "reviewer": "site-review-UvFCgT0CliyvHYPxzQxB4RGtIMIp3r81uzKBkASgfiQ",
+        "source_sha256": "488482cdcb703813694f184b5e7c73bedd227f3fcf86f03a2cb0aa84e4b09308",
+        "target_digest": "fcc973c4b8839814f0f1ebfa7cc73f1b8a8d0e1e98e7569c54c2589e8497333c"
+      },
       "source": {
         "authors": [
           "András Gyárfás",
@@ -35,7 +59,7 @@
         "revision": "3643b30cca08005c83450a041501d5a2b96d7e8e",
         "sha256": "488482cdcb703813694f184b5e7c73bedd227f3fcf86f03a2cb0aa84e4b09308"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fcc973c4b8839814f0f1ebfa7cc73f1b8a8d0e1e98e7569c54c2589e8497333c"
     }
   }
